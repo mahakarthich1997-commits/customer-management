@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomerHub Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"defer></script>
+
+</head>
+<body>
+    <div id="appContent" style="display:none;">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+    <h2>Customer<span>Hub</span></h2>
+
+    <p>Manage • Track • Grow</p>
+
+    <nav>
+
+        <a href="#" onclick="showPage('dashboard',this)" class="active">
+            🏠 Dashboard
+        </a>
+
+        <a href="#" onclick="showPage('customers',this)">
+            👥 Customers
+        </a>
+
+        <a href="#" onclick="showPage('add',this)">
+            ➕ Add Customer
+        </a>
+
+        <a href="#" onclick="showPage('orders',this)">
+            🛒 Orders
+        </a>
+
+        <a href="#" onclick="showPage('reports',this)">
+            📊 Reports
+        </a>
+
+        <a href="#" onclick="showPage('payments',this)">
+            💳 Payments
+        </a>
+
+        <a href="#" onclick="logout()">
+            🚪 Logout
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        Build Better. Serve Better ❤️
+    </div>
+
+</aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Welcome back, Admin! 👋</p>
+            </div>
+            <div class="profile">A</div>
+        </header>
+
+
+        <!-- PAGE 1: DASHBOARD -->
+        <section id="dashboard" class="page">
+
+            <div class="stats">
+                <div class="stat-card blue">
+                    <h3>Total Customers</h3>
+                    <h1>120</h1>
+                    <p>↑ 12% This Month</p>
+                </div>
+
+                <div class="stat-card green">
+                    <h3>Active Customers</h3>
+                    <h1>95</h1>
+                    <p>↑ 8% This Month</p>
+                </div>
+
+                <div class="stat-card orange">
+                    <h3>New Customers</h3>
+                    <h1>25</h1>
+                    <p>↑ 20% This Month</p>
+                </div>
+
+                <div class="stat-card purple">
+                    <h3>Total Orders</h3>
+                    <h1>350</h1>
+                    <p>↑ 15% This Month</p>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h2>Welcome to CustomerHub</h2>
+                <p>Manage all your customers and business activities in one place.</p>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 2: CUSTOMERS -->
+        <section id="customers" class="page hidden">
+
+            <div class="content-box">
+                <div class="section-header">
+                    <h2>Customer Details</h2>
+                    <button onclick="showPage('add',document.querySelectorAll('.sidebar nav a')[2])">
+                        + Add Customer
+                    </button>
+                </div>
+
+                <input type="text" placeholder="Search customer..." id="searchInput">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customerTable">
+                        <tr>
+                            <td>1</td>
+                            <td>Arun Kumar</td>
+                            <td>arun@gmail.com</td>
+                            <td>9876543210</td>
+                            <td>Chennai</td>
+                            <td><button class="delete-btn">Delete</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Priya Sharma</td>
+                            <td>priya@gmail.com</td>
+                            <td>9876543211</td>
+                            <td>Coimbatore</td>
+                            <td><button class="delete-btn">Delete</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 3: ADD CUSTOMER -->
+        <section id="add" class="page hidden">
+
+            <div class="form-container">
+                <h2>Add New Customer</h2>
+                <p>Enter customer details below</p>
+
+                <form id="customerForm">
+
+                    <label>Customer Name</label>
+                    <input type="text" id="name" placeholder="Enter name" required>
+
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="Enter email" required>
+
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter phone" required>
+
+                    <label>Address</label>
+                    <textarea id="address" placeholder="Enter address" required></textarea>
+
+                    <label>City</label>
+                    <select id="city" required>
+                        <option value="">Select City</option>
+                        <option>Chennai</option>
+                        <option>Coimbatore</option>
+                        <option>Madurai</option>
+                        <option>Trichy</option>
+                        <option>Salem</option>
+                    </select>
+
+                    <button type="submit">Add Customer</button>
+
+                </form>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 4: ORDERS -->
+        <section id="orders" class="page hidden">
+
+            <div class="stats">
+                <div class="stat-card blue">
+                    <h3>Total Orders</h3>
+                    <h1>350</h1>
+                </div>
+
+                <div class="stat-card green">
+                    <h3>Completed</h3>
+                    <h1>250</h1>
+                </div>
+
+                <div class="stat-card orange">
+                    <h3>Pending</h3>
+                    <h1>100</h1>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h2>Recent Orders</h2>
+
+                <table>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+
+                    <tr>
+                        <td>#ORD001</td>
+                        <td>Arun Kumar</td>
+                        <td>06-12-2026</td>
+                        <td>₹2500</td>
+                        <td>Completed</td>
+                    </tr>
+
+                    <tr>
+                        <td>#ORD002</td>
+                        <td>Priya Sharma</td>
+                        <td>05-12-2026</td>
+                        <td>₹1800</td>
+                        <td>Pending</td>
+                    </tr>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 5: REPORTS -->
+        <section id="reports" class="page hidden">
+
+            <div class="stats">
+
+                <div class="stat-card blue">
+                    <h3>Total Revenue</h3>
+                    <h1>₹85,000</h1>
+                </div>
+
+                <div class="stat-card green">
+                    <h3>Customers</h3>
+                    <h1>120</h1>
+                </div>
+
+                <div class="stat-card purple">
+                    <h3>Total Orders</h3>
+                    <h1>350</h1>
+                </div>
+
+            </div>
+
+            <div class="content-box">
+                <h2>Business Reports</h2>
+                <p>Customer Growth - 75%</p>
+                <progress value="75" max="100"></progress>
+
+                <p>Order Completion - 85%</p>
+                <progress value="85" max="100"></progress>
+
+                <p>Customer Activity - 90%</p>
+                <progress value="90" max="100"></progress>
+            </div>
+
+        </section>
+        <section id="payments" class="page hidden">
+
+    <h2>Payment Management</h2>
+
+    <div class="content-box">
+        <h3>Add Payment</h3>
+
+        <form id="paymentForm">
+
+            <input type="text" id="customerName"
+                placeholder="Customer Name" required>
+
+            <input type="text" id="orderId"
+                placeholder="Order ID" required>
+
+            <input type="number" id="totalAmount"
+                placeholder="Total Amount" required>
+
+            <input type="number" id="paidAmount"
+                placeholder="Paid Amount" required>
+
+            <select id="paymentMethod" required>
+                <option value="">Select Payment Method</option>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Debit / Credit Card</option>
+                <option value="Net Banking">Net Banking</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cheque">Cheque</option>
+            </select>
+
+            <input type="date" id="paymentDate" required>
+
+            <button type="submit">Add Payment</button>
+
+        </form>
+    </div>
+
+    <div class="content-box">
+        <h3>Payment Details</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Order ID</th>
+                    <th>Total</th>
+                    <th>Paid</th>
+                    <th>Pending</th>
+                    <th>Payment Method</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="paymentTable"></tbody>
+        </table>
+    </div>
+
+</section>
+
+    </main>
+</div>
+
+<!-- PAGE 6: PAYMENT MANAGEMENT -->
+
+<section id="payments" class="page hidden">
+
+    <div class="stats">
+
+        <div class="stat-card blue">
+            <h3>Total Payments</h3>
+            <h1>₹50,000</h1>
+        </div>
+
+        <div class="stat-card green">
+            <h3>Paid Amount</h3>
+            <h1>₹35,000</h1>
+        </div>
+
+        <div class="stat-card orange">
+            <h3>Pending Amount</h3>
+            <h1>₹15,000</h1>
+        </div>
+
+    </div>
+
+
+    <div class="content-box">
+
+        <div class="section-header">
+            <h2>Payment Details</h2>
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Customer Name</th>
+                    <th>Order ID</th>
+                    <th>Total Amount</th>
+                    <th>Paid Amount</th>
+                    <th>Pending Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>PAY001</td>
+                    <td>Arun Kumar</td>
+                    <td>ORD001</td>
+                    <td>₹5000</td>
+                    <td>₹5000</td>
+                    <td>₹0</td>
+                    <td>Paid</td>
+                </tr>
+
+                <tr>
+                    <td>PAY002</td>
+                    <td>Priya Sharma</td>
+                    <td>ORD002</td>
+                    <td>₹3000</td>
+                    <td>₹1000</td>
+                    <td>₹2000</td>
+                    <td>Pending</td>
+                </tr>
+
+                <tr>
+                    <td>PAY003</td>
+                    <td>Rahul</td>
+                    <td>ORD003</td>
+                    <td>₹4000</td>
+                    <td>₹2000</td>
+                    <td>₹2000</td>
+                    <td>Partial</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="login-page">
+
+    <form id="loginForm" class="login-box">
+
+        <h2>CustomerHub</h2>
+        <p>Admin Login</p>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter Username"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter Password"
+            required
+        >
+
+        <button type="submit">Login</button>
+
+        <p id="loginError"></p>
+
+    </form>
+
+</section>
+
+<!-- PAGE 2: CUSTOMERS -->
+
+<section id="customers" class="page hidden">
+
+    <div class="content-box">
+
+        <div class="section-header">
+            <h2>Customer Details</h2>
+            <button onclick="openCustomerForm()">+ Add Customer</button>
+        </div>
+
+        <div class="customer-tools">
+            <input type="text" id="searchInput"
+                   placeholder="Search customer...">
+
+            <select id="statusFilter">
+                <option value="all">All Status</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+            <select id="sortFilter">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name">Name A-Z</option>
+                <option value="rating">Highest Rating</option>
+            </select>
+
+            <button onclick="exportCustomers()">Export CSV</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card blue">
+                <h3>Total Customers</h3>
+                <h1 id="totalCustomers">0</h1>
+            </div>
+
+            <div class="stat-card green">
+                <h3>Active</h3>
+                <h1 id="activeCustomers">0</h1>
+            </div>
+
+            <div class="stat-card orange">
+                <h3>Inactive</h3>
+                <h1 id="inactiveCustomers">0</h1>
+            </div>
+
+            <div class="stat-card purple">
+                <h3>Birthdays Today</h3>
+                <h1 id="birthdayCount">0</h1>
+            </div>
+        </div>
+
+        <p id="birthdayAlert"></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                    <th>Status</th>
+                    <th>Rating</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="customerTable"></tbody>
+        </table>
+
+        <div class="pagination">
+            <button onclick="changeCustomerPage(-1)">Previous</button>
+            <span id="pageInfo"></span>
+            <button onclick="changeCustomerPage(1)">Next</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- CUSTOMER ADD / EDIT FORM -->
+
+<section id="add" class="page hidden">
+
+    <div class="form-container">
+
+        <h2 id="customerFormTitle">Add New Customer</h2>
+
+        <form id="customerForm">
+
+            <input type="hidden" id="editId">
+
+            <label>Customer Name</label>
+            <input type="text" id="name" placeholder="Enter name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Enter email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+                   placeholder="10 digit phone number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>Address</label>
+            <textarea id="address" placeholder="Enter address" required></textarea>
+
+            <label>City</label>
+            <select id="city" required>
+                <option value="">Select City</option>
+                <option>Chennai</option>
+                <option>Coimbatore</option>
+                <option>Madurai</option>
+                <option>Trichy</option>
+                <option>Salem</option>
+            </select>
+
+            <label>Birthday</label>
+            <input type="date" id="birthday">
+
+            <label>Status</label>
+            <select id="status">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+            <label>Rating</label>
+            <select id="rating">
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+            </select>
+
+            <label>Customer Feedback</label>
+            <textarea id="feedback" placeholder="Enter feedback"></textarea>
+
+            <button type="submit" id="customerSaveBtn">
+                Add Customer
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- CUSTOMER PROFILE -->
+
+<section id="customerProfile" class="page hidden">
+
+    <div class="content-box">
+        <h2>Customer Profile</h2>
+        <div id="profileDetails"></div>
+        <button onclick="showPage('customers',this)">
+            Back to Customers
+        </button>
+    </div>
+
+</section>
+
+
+
+
+    
+</body>
+</html>
